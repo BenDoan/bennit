@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bennit · Old Reddit filters</title>
+<link rel="stylesheet" href="options.css">
+<script src="rules.js" defer></script>
+<script src="options.js" defer></script>
+<body>
+<header><div class="wrap">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#5546d9"/><path d="M8 11h18M11 17h12M14 23h6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+  <strong>Bennit</strong><span>Old Reddit</span>
+  <label><input type="checkbox" role="switch" id="enabled" disabled>Filtering</label>
+</div></header>
+<main class="wrap">
+  <h1>Ignore list</h1>
+  <p>Hide posts from matching subreddits on Old Reddit.</p>
+  <section>
+    <form>
+      <label for="rule">Subreddit or glob pattern</label>
+      <div class="row"><input id="rule" placeholder="e.g. r/pics or gaming*" autocomplete="off" maxlength="100" required>
+      <button class="primary">+ Add filter</button></div>
+      <small>Use <code>*</code> for any number of characters and <code>?</code> for one. Case doesn’t matter.</small>
+      <div role="alert"></div>
+    </form>
+    <nav aria-label="Filter type">
+      <button data-type="all">All</button>
+      <button data-type="exact">Subreddits</button>
+      <button data-type="glob">Patterns</button>
+    </nav>
+    <ul></ul>
+    <div id="empty"><strong></strong><p></p></div>
+  </section>
+  <footer>Changes are saved automatically in this browser.</footer>
+</main>
+</body>
+</html>

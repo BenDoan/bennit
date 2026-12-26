@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Bennit for Old Reddit",
+  "version": "1.0.0",
+  "description": "Hide posts by subreddit name or wildcard pattern on Old Reddit.",
+  "permissions": ["storage"],
+  "options_page": "options.html",
+  "action": { "default_title": "Open Bennit settings" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://old.reddit.com/*"],
+    "js": ["rules.js", "feed.js"],
+    "css": ["feed.css"]
+  }, {
+    "matches": ["https://old.reddit.com/*", "https://www.reddit.com/*", "https://reddit.com/*", "https://sh.reddit.com/*", "https://new.reddit.com/*"],
+    "js": ["time.js", "timer.js"],
+    "css": ["timer.css"]
+  }]
+}
