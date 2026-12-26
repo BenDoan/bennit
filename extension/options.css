@@ -1,0 +1,45 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f6f7fb; color: #202238; font: 15px/1.5 system-ui, sans-serif }
+.wrap { width: min(700px, 92%); margin: auto }
+header { background: white; border-bottom: 1px solid #e2e4ed }
+header .wrap, header label, .row, nav, li { display: flex; align-items: center; gap: 10px }
+header .wrap { height: 74px }
+header strong { font-size: 22px; letter-spacing: -.8px }
+header span { color: #65697c; border-left: 1px solid #ddd; padding-left: 12px }
+label, button { font-weight: 600; font-size: 14px }
+header label { margin-left: auto; flex-direction: row-reverse; cursor: pointer }
+#enabled { appearance: none; margin: 0; padding: 3px; width: 40px; border-radius: 20px; background: #9196ab; cursor: pointer }
+#enabled:checked, .primary { background: #5546d9; color: white }
+#enabled::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: white }
+#enabled:checked::before { margin-left: auto }
+h1 { margin: 52px 0 2px; font-size: 34px; letter-spacing: -1.3px }
+p, small, footer, button { color: #62687c; margin: 0 }
+section { background: white; margin-top: 26px; border: 1px solid #dfe2ec; border-radius: 16px; box-shadow: 0 4px 14px #24234408 }
+form { padding: 26px }
+.row { margin: 9px 0 }
+#rule, button { font-family: inherit; border-radius: 8px }
+#rule { flex: 1; min-width: 0; border: 1px solid #cdd1df; font-size: 15px; padding: 12px }
+button { cursor: pointer; border: none; background: none; padding: 10px }
+.primary { height: 44px; padding: 0 18px }
+.primary:hover { background: #4134b8 }
+code, li span { background: #efedff; color: #5241be; border-radius: 5px; padding: 2px 6px }
+small, footer, li span { font-size: 13px }
+[role=alert]:not(:empty) { margin-top: 10px; color: #b33431 }
+nav { padding: 0 24px; gap: 18px; border-bottom: 1px solid #e6e7ef; overflow: auto }
+nav button { padding: 12px 2px; white-space: nowrap; border-radius: 0; border-bottom: 2px solid transparent }
+nav button::after { content: attr(data-count); margin-left: 6px; font-size: 12px; opacity: .8 }
+nav button:hover, [aria-pressed=true] { color: #5546d9; border-color: currentColor }
+ul { margin: 0; padding: 0 24px }
+li { padding: 10px 0; overflow-wrap: anywhere }
+li + li { border-top: 1px solid #eee }
+li button { margin-left: auto }
+li button:hover { background: #fff1ed; color: #aa3825 }
+#empty { padding: 50px 20px; text-align: center }
+#empty p { margin-top: 6px; font-size: 14px }
+footer { text-align: center; margin: 20px 0 }
+@media (max-width: 480px) {
+  header span { display: none }
+  .row { align-items: stretch; flex-direction: column }
+  nav { gap: 10px; padding: 0 10px }
+  nav button { font-size: 12px }
+}

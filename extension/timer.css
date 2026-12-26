@@ -1,0 +1,17 @@
+#bennit-clock {
+  font: 12px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-right: 10px;
+}
+body > #bennit-clock {
+  position: fixed;
+  bottom: 12px;
+  right: 8px;
+  z-index: 1000;
+  color: white;
+  background: #282841;
+  border-radius: 8px;
+  padding: 6px 10px;
+  pointer-events: none;
+}
