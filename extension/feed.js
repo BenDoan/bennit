@@ -1,4 +1,6 @@
-if (!document.body.classList.contains("comments-page") && !location.pathname.includes("/comments/")) {
+// Reddit can serve the classic layout on the main domain by account preference.
+const classicFeed = document.querySelector(".sitetable.linklisting, .thing.link[data-subreddit]");
+if (classicFeed && !document.body.classList.contains("comments-page") && !location.pathname.includes("/comments/")) {
   const selector = ".thing.link[data-subreddit]";
   let ignored = () => false;
   let saved = new Set();

@@ -40,3 +40,12 @@ test("local midnight resets the day, Monday also resets the week", () => {
     assert.equal(after.weekly, date === 5 ? 2000 : 7000);
   }
 });
+
+test("classic feed scripts and styles load on each supported Reddit host", () => {
+  const manifest = require("./extension/manifest.json");
+  const feed = manifest.content_scripts.find(script => script.js.includes("feed.js"));
+  assert.ok(feed.css.includes("feed.css"));
+  for (const host of ["reddit.com", "www.reddit.com", "old.reddit.com"]) {
+    assert.ok(feed.matches.includes(`https://${host}/*`), host);
+  }
+});
